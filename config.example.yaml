@@ -1,0 +1,50 @@
+# Copia este archivo como config.yaml y completa tus propios datos.
+# NO subas config.yaml a ningún repo público (contiene secretos).
+
+spotify:
+  client_id: "TU_CLIENT_ID"
+  client_secret: "TU_CLIENT_SECRET"
+  redirect_uri: "http://127.0.0.1:8888/callback"
+  scopes: "user-library-read user-modify-playback-state user-read-playback-state user-read-currently-playing"
+  # Nombre del dispositivo Spotify donde quieres que suene (tal como aparece
+  # en la app de Spotify). Déjalo vacío para usar el dispositivo activo.
+  device_name: ""
+
+ollama:
+  host: "http://localhost:11434"
+  # El modelo que tengas corriendo localmente (ollama list para ver los tuyos)
+  model: "qwen2.5:7b"
+
+piper:
+  binary_path: "piper"
+  # Descarga una voz de https://rhasspy.github.io/piper-samples/ en tu idioma
+  voice_model_path: "./piper_voices/TU_VOZ.onnx"
+  voice_config_path: "./piper_voices/TU_VOZ.onnx.json"
+
+dj:
+  # Cada cuántas canciones habla el locutor
+  songs_between_segments: 3
+  poll_interval_seconds: 5
+  timezone: "America/Santiago"
+  # Cada cuántos días reconsulta tus Me Gusta y renueva la cola
+  refresh_days: 7
+  queue_size: 60
+  # Acento/país para el tono del locutor (aparece en el prompt del LLM)
+  acento: "genérico"
+
+content:
+  dedupe_window_hours: 12
+
+# Lista abierta de fuentes de contenido para los segmentos hablados.
+# Agrega tantas categorías como quieras (ciencia, tu Substack favorito,
+# noticias locales, lo que sea) — el locutor va rotando entre ellas.
+# Cada feed es la URL RSS pública de un sitio/boletín (funciona con
+# Substack: https://NOMBRE.substack.com/feed, WordPress: sitio.com/feed/,
+# o cualquier sitio con RSS estándar).
+content_sources:
+  - label: "esta noticia de ciencia"
+    feeds:
+      - "https://www.agenciasinc.es/feed/Ciencia"
+  - label: "una entrada reciente de uno de tus boletines"
+    feeds:
+      - "https://EJEMPLO.substack.com/feed"

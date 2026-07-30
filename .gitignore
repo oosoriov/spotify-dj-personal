@@ -1,0 +1,18 @@
+# Secretos y config personal
+config.yaml
+.spotify_token_cache
+
+# Estado y logs generados en tiempo de ejecución
+state/
+logs/
+
+# Entorno virtual
+venv/
+__pycache__/
+*.pyc
+
+# Voces de Piper (pesan mucho, cada usuario descarga las suyas)
+piper_voices/
+
+# macOS
+.DS_Store
